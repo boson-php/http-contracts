@@ -36,17 +36,17 @@ use Boson\Contracts\Http\MutableResponseInterface;
 use Boson\Contracts\Http\RequestInterface;
 use Boson\Contracts\Http\ResponseInterface;
 use Boson\Contracts\Uri\UriInterface;
-use Testo\Assert\ExpectNoAssertions;
-use Testo\Test;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Note: Changing the behavior of these tests is allowed ONLY when updating
  *       a MAJOR version of the package.
  */
-#[Test]
-final class CompatibilityTest
+#[Group('boson-php/http-contracts')]
+final class CompatibilityTest extends TestCase
 {
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testMessageInterfaceCompatibility(): void
     {
         new class implements MessageInterface {
@@ -60,7 +60,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testRequestInterfaceCompatibility(): void
     {
         new class implements RequestInterface {
@@ -82,7 +82,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testResponseInterfaceCompatibility(): void
     {
         new class implements ResponseInterface {
@@ -100,7 +100,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testMutableMessageInterfaceCompatibility(): void
     {
         new class implements MutableMessageInterface {
@@ -116,7 +116,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testEvolvableMessageInterfaceCompatibility(): void
     {
         new class implements EvolvableMessageInterface {
@@ -134,7 +134,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testMutableRequestInterfaceCompatibility(): void
     {
         new class implements MutableRequestInterface {
@@ -160,7 +160,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testEvolvableRequestInterfaceCompatibility(): void
     {
         new class implements EvolvableRequestInterface {
@@ -190,7 +190,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testMutableResponseInterfaceCompatibility(): void
     {
         new class implements MutableResponseInterface {
@@ -211,7 +211,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testEvolvableResponseInterfaceCompatibility(): void
     {
         new class implements EvolvableResponseInterface {
@@ -235,7 +235,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testHeadersInterfaceCompatibility(): void
     {
         new class implements HeadersInterface, \IteratorAggregate {
@@ -255,7 +255,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testMutableHeadersInterfaceCompatibility(): void
     {
         new class implements MutableHeadersInterface, \IteratorAggregate {
@@ -283,7 +283,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testEvolvableHeadersInterfaceCompatibility(): void
     {
         new class implements EvolvableHeadersInterface, \IteratorAggregate {
@@ -309,7 +309,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testMethodInterfaceCompatibility(): void
     {
         new class implements MethodInterface {
@@ -325,7 +325,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testStatusCodeInterfaceCompatibility(): void
     {
         new class implements StatusCodeInterface {
@@ -343,7 +343,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testStatusCodeCategoryInterfaceCompatibility(): void
     {
         new class implements StatusCodeCategoryInterface {
@@ -357,7 +357,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testBodyProviderInterfaceCompatibility(): void
     {
         new class implements BodyProviderInterface {
@@ -365,7 +365,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testMutableBodyProviderInterfaceCompatibility(): void
     {
         new class implements MutableBodyProviderInterface {
@@ -376,7 +376,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testEvolvableBodyProviderInterfaceCompatibility(): void
     {
         new class implements EvolvableBodyProviderInterface {
@@ -386,7 +386,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testHeadersProviderInterfaceCompatibility(): void
     {
         new class implements HeadersProviderInterface {
@@ -394,7 +394,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testMutableHeadersProviderInterfaceCompatibility(): void
     {
         new class implements MutableHeadersProviderInterface {
@@ -405,7 +405,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testEvolvableHeadersProviderInterfaceCompatibility(): void
     {
         new class implements EvolvableHeadersProviderInterface {
@@ -415,7 +415,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testMethodProviderInterfaceCompatibility(): void
     {
         new class implements MethodProviderInterface {
@@ -423,7 +423,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testMutableMethodProviderInterfaceCompatibility(): void
     {
         new class implements MutableMethodProviderInterface {
@@ -434,7 +434,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testEvolvableMethodProviderInterfaceCompatibility(): void
     {
         new class implements EvolvableMethodProviderInterface {
@@ -444,7 +444,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testUrlProviderInterfaceCompatibility(): void
     {
         new class implements UrlProviderInterface {
@@ -452,7 +452,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testMutableUrlProviderInterfaceCompatibility(): void
     {
         new class implements MutableUrlProviderInterface {
@@ -463,7 +463,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testEvolvableUrlProviderInterfaceCompatibility(): void
     {
         new class implements EvolvableUrlProviderInterface {
@@ -473,7 +473,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testStatusCodeProviderInterfaceCompatibility(): void
     {
         new class implements StatusCodeProviderInterface {
@@ -481,7 +481,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testMutableStatusCodeProviderInterfaceCompatibility(): void
     {
         new class implements MutableStatusCodeProviderInterface {
@@ -492,7 +492,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testEvolvableStatusCodeProviderInterfaceCompatibility(): void
     {
         new class implements EvolvableStatusCodeProviderInterface {
@@ -502,7 +502,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testInvalidComponentArgumentExceptionInterfaceCompatibility(): void
     {
         new class extends \Exception implements InvalidComponentArgumentExceptionInterface {};
